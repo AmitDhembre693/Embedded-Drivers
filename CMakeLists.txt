@@ -14,7 +14,14 @@ add_executable(test_tle75620
 target_include_directories(test_tle75620 PRIVATE Inc Test)
 
 if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
-    target_compile_options(test_tle75620 PRIVATE -Wall -Wextra -Werror -pedantic)
+    target_compile_options(test_tle75620 PRIVATE
+    -Wall
+    -Wextra
+    -Werror
+    -Wpedantic
+    -Wconversion
+    -Wshadow
+)
 endif()
 
 enable_testing()
