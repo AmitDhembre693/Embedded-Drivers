@@ -1,0 +1,27 @@
+
+name: Embedded Driver Host Build
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - tle75620-driver
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -S . -B build
+
+      - name: Compile driver
+        run: cmake --build build --parallel
+
+      - name: Run unit tests
+        run: ctest --test-dir build --output-on-failure
